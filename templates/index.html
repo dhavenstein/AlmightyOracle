@@ -2,7 +2,7 @@
 <html>
 
 <head>
-  <title>Enter Your Name</title>
+  <title>Ask the Oracle</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body {
@@ -47,23 +47,32 @@
       cursor: pointer;
     }
 
-    #greeting {
+    #answer {
       font-size: 1.5em;
       color: #6c757d;
+      margin-top: 30px;
+    }
+
+    #question {
+      font-size: 1.5em;
+      color: #1264ac;
       margin-top: 30px;
     }
   </style>
 </head>
 
 <body>
-  <h1>Enter Your Name</h1>
+  <h1>What would you like to know?</h1>
   <form action="/" method="post">
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name" placeholder="Enter your name...">
+    <label for="question">Question:</label>
+    <input type="text" id="question" name="question" placeholder="Ask the Oracle...">
     <input type="submit" value="Submit">
   </form>
-  {% if name %}
-    <p id="greeting">Hello, your name is {{ name }}.</p>
+  {% if question %}
+    <p id="question">You asked me "{{ question }}".</p>
+  {% endif %}
+  {% if answer %}
+    <p id="answer">{{ answer }}</p>
   {% endif %}
 
 </body>
